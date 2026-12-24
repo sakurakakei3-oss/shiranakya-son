@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日の知らなきゃ損ボード｜全国のお得なキャンペーンまとめ</title>
+<meta name="description" content="__DESC__">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="__SITE_URL__/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="今日の知らなきゃ損ボード">
+<meta property="og:title" content="今日の知らなきゃ損ボード">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/ogp.png?v=__VER__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="今日の知らなきゃ損ボード">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="__SITE_URL__/ogp.png?v=__VER__">
+<style>
+  :root {
+    --ground: #FBF6F1;
+    --card: #FFFDFB;
+    --fill: #F6EBE6;
+    --text: #4A3B3A;
+    --quiet: #8A7570;
+    --faint: #B5A39D;
+    --key: #D9708A;
+    --on-key: #FFFFFF;
+    --red: #C8506B;
+    --red-bg: #FCE6EB;
+    --amber: #9A6B1E;
+    --amber-bg: #FBF0DA;
+    --green: #4B7A5A;
+    --green-bg: #E8F3EA;
+    --cat-food: #D9774A;
+    --cat-cvs: #6FA3C7;
+    --cat-point: #B887D4;
+    --cat-daily: #6FB5A3;
+    --radius-card: 20px;
+    --radius-part: 12px;
+    --shadow-sheet: 0 8px 28px rgb(120 70 70 / .18);
+    --gold: #B8975A;
+    --pink-soft: #FBE3E8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #1F1819;
+      --card: #2A2122;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F7ECE8;
+      --quiet: #CDB6B0;
+      --faint: #7E8490;
+      --key: #E58BA2;
+      --on-key: #2A1519;
+      --red: #FF6B7A;
+      --red-bg: rgb(255 107 122 / .16);
+      --amber: #F5B951;
+      --amber-bg: rgb(245 185 81 / .15);
+      --green: #6EE7A0;
+      --green-bg: rgb(110 231 160 / .15);
+      --cat-food: #FB923C;
+      --cat-cvs: #38BDF8;
+      --cat-point: #A78BFA;
+      --cat-daily: #2DD4BF;
+      --shadow-sheet: 0 10px 32px rgb(0 0 0 / .45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Hiragino Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100vh;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .glyph {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Header */
+  .top {
+    padding: 4px 2px 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .top h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .updated {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 58px;
+  }
+  .stat-num {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .stat-num.urgent { color: var(--red); }
+  .stat-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--quiet);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 36px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip.sub {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 12px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .chip.sub[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .row-label {
+    font-size: 11px;
+    color: var(--quiet);
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .section-count {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .urgent-banner {
+    background: var(--red-bg);
+    color: var(--red);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Deal list */
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .deal {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    width: 100%;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .deal:active { transform: scale(.985); }
+  .deal.is-done { opacity: .62; }
+  .deal-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .cat-name {
+    font-weight: 600;
+    color: var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .tag.red { background: var(--red-bg); color: var(--red); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+
+  .deal-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .deal-benefit {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .deal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .deal-pct {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .deal-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .mini-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    transition: transform 120ms ease-out;
+  }
+  .mini-btn:active { transform: scale(.96); }
+  .mini-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Empty */
+  .empty {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* Archive toggle */
+  .archive-btn {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius-card);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .archive-btn:active { transform: scale(.985); }
+
+  /* Disclaimer footer */
+  .footer-note {
+    margin: 20px 4px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--quiet);
+    text-align: center;
+  }
+
+  /* Sheet modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .42);
+    z-index: 40;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-sheet);
+  }
+  .sheet-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sheet-title {
+    margin: 4px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .icon-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-benefit {
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .fact-label {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-bottom: 2px;
+  }
+  .fact-val {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .sheet-sec {
+    margin-bottom: 14px;
+  }
+  .sheet-sec h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .note-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .src-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .sheet-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .sheet-actions .mini-btn {
+    height: 46px;
+    font-size: 14px;
+    border-radius: var(--radius-part);
+  }
+  .sheet-caution {
+    margin: 12px 0 0;
+    font-size: 11px;
+    color: var(--quiet);
+    text-align: center;
+  }
+  .footer-note p { margin: 0 0 6px; }
+  .top h1, .updated { word-break: keep-all; overflow-wrap: anywhere; }
+  .footer-share { margin-top: 10px !important; text-align: center; }
+
+  /* 大人可愛い：アイボリー×淡いピンク×シャンパンゴールド */
+  html, body { font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif; }
+  body { background: radial-gradient(120% 60% at 50% 0%, #FFF3F3 0%, var(--ground) 60%); }
+  .top h1 { font-weight: 800; color: var(--text); }
+  .top h1::before { content: "✦"; color: var(--gold); font-size: .6em; margin-right: 6px; vertical-align: .15em; }
+  .updated { color: var(--gold); font-weight: 600; letter-spacing: .02em; }
+  .stat, .deal { box-shadow: 0 2px 14px rgb(217 112 138 / .10); border: 1px solid rgb(184 151 90 / .22); }
+  .stat-num, .deal-pct { font-family: "Cormorant Garamond", Georgia, "Hiragino Mincho ProN", serif; font-weight: 700; }
+  .stat-num { font-size: 22px; }
+  .stat-num, .deal-pct { font-variant-numeric: lining-nums tabular-nums; }
+  .deal-pct { font-size: 17px; color: var(--key); }
+  .deal-title { color: var(--text); }
+  .chip { border: 1px solid rgb(184 151 90 / .25); }
+  .chip[aria-pressed="true"], .chip.sub[aria-pressed="true"] { border-color: transparent; box-shadow: 0 3px 10px rgb(217 112 138 / .35); }
+  .urgent-banner { background: linear-gradient(90deg, var(--pink-soft), #FFF1E6); border: 1px solid rgb(200 80 107 / .18); }
+  .section-head h2::before { content: "✦ "; color: var(--gold); }
+  .mini-btn.primary { background: var(--key); color: var(--on-key); box-shadow: 0 3px 10px rgb(217 112 138 / .3); }
+  .footer-note { border-top: 1px solid rgb(184 151 90 / .35); padding-top: 14px; }
+  .sheet { border-top: 3px solid var(--gold); }
+  @media (prefers-color-scheme: dark) { .urgent-banner { background: rgb(229 139 162 / .14); } .deal-pct { color: #F2A8BA; } }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>今日の<wbr>知らなきゃ損<wbr>ボード</h1>
+      <p class="updated" id="updatedLabel">__BOARD_UPDATED_TEXT__</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num urgent" id="statUrgent">0</span>
+        <span class="stat-label">今日・明日</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">表示中</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="並べ替えと絞り込み">
+    <div class="chip-row" id="genreRow">
+      <button class="chip" data-genre="all" aria-pressed="true">すべて</button>
+      <button class="chip" data-genre="food" aria-pressed="false">飲食</button>
+      <button class="chip" data-genre="cvs" aria-pressed="false">コンビニ</button>
+      <button class="chip" data-genre="point" aria-pressed="false">ポイント</button>
+      <button class="chip" data-genre="daily" aria-pressed="false">日用品</button>
+    </div>
+    <div class="chip-row" id="sortRow">
+      <span class="row-label">並べ替え</span>
+      <button class="chip sub" data-sort="deadline" aria-pressed="true">締切が近い順</button>
+      <button class="chip sub" data-sort="discount" aria-pressed="false">割引率が高い順</button>
+      <button class="chip sub" data-sort="impact" aria-pressed="false">差の大きさ順</button>
+      <button class="chip sub" data-sort="added" aria-pressed="false">新着順</button>
+    </div>
+    <div class="chip-row" id="filterRow">
+      <span class="row-label">絞り込み</span>
+      <button class="chip sub" data-flag="noEffort" aria-pressed="false">手間なしだけ</button>
+      <button class="chip sub" data-flag="national" aria-pressed="false">全国だけ</button>
+      <button class="chip sub" data-flag="guaranteed" aria-pressed="false">誰でも・全員・先着</button>
+    </div>
+  </section>
+
+  <div id="urgentSection" class="section" style="display:none">
+    <div class="urgent-banner">
+      <span>今日まで・明日まで</span>
+      <span id="urgentCountLabel">0件</span>
+    </div>
+    <div class="list" id="urgentList"></div>
+  </div>
+
+  <div id="normalSection" class="section">
+    <div class="section-head">
+      <h2>開催中の情報</h2>
+      <span class="section-count" id="normalCountLabel">0件</span>
+    </div>
+    <div class="list" id="normalList"></div>
+  </div>
+
+  <div id="emptyState" class="empty" style="display:none">
+    条件に合う情報は見つかりませんでした。絞り込みを外してみてください。
+  </div>
+
+  <div id="archiveSection" class="section" style="display:none; margin-top: 22px;">
+    <button class="archive-btn" id="archiveToggle" aria-expanded="false">
+      <span id="archiveLabel">対応済み・非表示（0件）</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
+    <div class="list" id="archiveList" style="display:none"></div>
+  </div>
+
+  <footer class="footer-note">
+    <p>条件変更や早期終了の可能性があるため公式ページで確認してください。</p>
+    <p>全国向けのキャンペーンだけを、公式・ニュース記事に書かれた内容から集めています。期限切れの情報は自動で非表示になります。掲載内容によって生じた損害について責任は負いかねます。</p>
+    <p>「やった／興味なし」はお使いのブラウザの中だけに保存され、外には送られません。</p>
+    <p class="footer-share"><button class="mini-btn" id="shareBtn" type="button">このボードをシェア</button></p>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet">
+    <div class="sheet-top">
+      <div>
+        <div class="badges" id="sheetBadges"></div>
+        <h2 class="sheet-title" id="sheetTitle"></h2>
+      </div>
+      <button class="icon-btn" id="sheetClose" aria-label="閉じる">
+        <svg class="glyph" width="20" height="20" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-benefit" id="sheetBenefit"></div>
+    <div class="facts" id="sheetFacts"></div>
+    <div class="sheet-sec">
+      <h3>やり方</h3>
+      <ol class="steps" id="sheetSteps"></ol>
+    </div>
+    <div class="sheet-sec">
+      <h3>注意</h3>
+      <p class="note-text" id="sheetNote"></p>
+    </div>
+    <a class="src-link" id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>
+      <span>元の記事・公式案内を開く</span>
+    </a>
+    <div class="sheet-actions" id="sheetActions"></div>
+    <p class="sheet-caution">条件変更や早期終了の可能性があるため公式ページで確認してください</p>
+  </div>
+</div>
+
+<script>
+const BOARD_UPDATED = __BOARD_UPDATED_JSON__;
+
+// データは data/deals.json（build.py が埋め込む）。id は変えない（各自のブラウザの「やった／興味なし」が消えるため）
+const DEALS = __DEALS_JSON__;
+
+const GENRE_META = {
+  food:  { label: "飲食", color: "var(--cat-food)" },
+  cvs:   { label: "コンビニ", color: "var(--cat-cvs)" },
+  point: { label: "ポイント", color: "var(--cat-point)" },
+  daily: { label: "日用品", color: "var(--cat-daily)" }
+};
+
+function getTodayJST() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function diffDays(targetYmd, todayYmd) {
+  const [ty, tm, td] = todayYmd.split("-").map(Number);
+  const [ey, em, ed] = targetYmd.split("-").map(Number);
+  const t = Date.UTC(ty, tm - 1, td);
+  const e = Date.UTC(ey, em - 1, ed);
+  return Math.round((e - t) / 86400000);
+}
+
+function getStatus(id) {
+  try { return localStorage.getItem("deal_status_" + id) || ""; } catch { return ""; }
+}
+function setStatus(id, val) {
+  try {
+    if (!val) localStorage.removeItem("deal_status_" + id);
+    else localStorage.setItem("deal_status_" + id, val);
+  } catch {}
+}
+
+let state = {
+  genre: "all",
+  sort: "deadline",
+  noEffort: false,
+  national: false,
+  guaranteed: false,
+  archiveOpen: false,
+  selectedId: null
+};
+
+try {
+  const saved = sessionStorage.getItem("deals_ui_state");
+  if (saved) Object.assign(state, JSON.parse(saved), { selectedId: null });
+} catch {}
+
+function saveUiState() {
+  try {
+    sessionStorage.setItem("deals_ui_state", JSON.stringify({
+      genre: state.genre,
+      sort: state.sort,
+      noEffort: state.noEffort,
+      national: state.national,
+      guaranteed: state.guaranteed,
+      archiveOpen: state.archiveOpen
+    }));
+  } catch {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function sortDeals(list) {
+  const arr = list.slice();
+  if (state.sort === "deadline") {
+    arr.sort((a, b) => a.deadline.localeCompare(b.deadline) || b.impact - a.impact);
+  } else if (state.sort === "discount") {
+    arr.sort((a, b) => (b.discountPct ?? -1) - (a.discountPct ?? -1) || a.deadline.localeCompare(b.deadline));
+  } else if (state.sort === "impact") {
+    arr.sort((a, b) => b.impact - a.impact || a.deadline.localeCompare(b.deadline));
+  } else if (state.sort === "added") {
+    arr.sort((a, b) => b.addedAt.localeCompare(a.addedAt) || a.deadline.localeCompare(b.deadline));
+  }
+  return arr;
+}
+
+function renderCard(deal, today, status) {
+  const g = GENRE_META[deal.genre];
+  const d = diffDays(deal.deadline, today);
+  const dueTag = d === 0
+    ? '<span class="tag red">今日まで</span>'
+    : d === 1
+      ? '<span class="tag red">明日まで</span>'
+      : `<span class="tag">あと${d}日</span>`;
+
+  const actionHtml = status
+    ? `<button class="mini-btn" data-act="restore" data-id="${deal.id}">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+         戻す（${status === "done" ? "やった" : "興味なし"}）
+       </button>`
+    : `<button class="mini-btn" data-act="skip" data-id="${deal.id}">興味なし</button>
+       <button class="mini-btn primary" data-act="done" data-id="${deal.id}">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
+         やった
+       </button>`;
+
+  return `
+    <div class="deal ${status ? "is-done" : ""}" data-open="${deal.id}" role="button" tabindex="0">
+      <div class="deal-meta">
+        <div class="badges">
+          <span class="cat-name"><span class="cat-dot" style="background:${g.color}"></span>${g.label}</span>
+          ${dueTag}
+          ${deal.effort === "なし" ? '<span class="tag green">手間なし</span>' : ""}
+          ${!deal.national ? `<span class="tag amber">${escapeHtml(deal.area)}</span>` : ""}
+        </div>
+      </div>
+      <h3 class="deal-title">${escapeHtml(deal.title)}</h3>
+      <p class="deal-benefit">${escapeHtml(deal.benefit)}</p>
+      <div class="deal-foot">
+        <span class="deal-pct">${escapeHtml(deal.discountText)}</span>
+        <span>${escapeHtml(deal.form)} · 差:${escapeHtml(deal.impactText)}</span>
+      </div>
+      <div class="deal-actions">${actionHtml}</div>
+    </div>`;
+}
+
+function render() {
+  const today = getTodayJST();
+  document.getElementById("updatedLabel").textContent = BOARD_UPDATED;
+
+  // Sync chip UI
+  document.querySelectorAll("[data-genre]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.genre === state.genre))
+  );
+  document.querySelectorAll("[data-sort]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort))
+  );
+  document.querySelectorAll("[data-flag]").forEach(b =>
+    b.setAttribute("aria-pressed", String(!!state[b.dataset.flag]))
+  );
+
+  // Filter out expired deals automatically
+  const live = DEALS.filter(deal => diffDays(deal.deadline, today) >= 0);
+
+  const filtered = live.filter(deal => {
+    if (state.genre !== "all" && deal.genre !== state.genre) return false;
+    if (state.noEffort && deal.effort !== "なし") return false;
+    if (state.national && !deal.national) return false;
+    if (state.guaranteed && deal.form === "抽選") return false;
+    return true;
+  });
+
+  const active = [];
+  const archived = [];
+  for (const d of filtered) {
+    const st = getStatus(d.id);
+    if (st) archived.push({ deal: d, status: st });
+    else active.push(d);
+  }
+
+  const urgent = sortDeals(active.filter(d => diffDays(d.deadline, today) <= 1));
+  const normal = sortDeals(active.filter(d => diffDays(d.deadline, today) > 1));
+
+  document.getElementById("statUrgent").textContent = urgent.length;
+  document.getElementById("statTotal").textContent = active.length;
+
+  const urgentSection = document.getElementById("urgentSection");
+  if (urgent.length) {
+    urgentSection.style.display = "block";
+    document.getElementById("urgentCountLabel").textContent = `${urgent.length}件`;
+    document.getElementById("urgentList").innerHTML = urgent.map(d => renderCard(d, today, "")).join("");
+  } else {
+    urgentSection.style.display = "none";
+  }
+
+  const normalSection = document.getElementById("normalSection");
+  if (normal.length) {
+    normalSection.style.display = "block";
+    document.getElementById("normalCountLabel").textContent = `${normal.length}件`;
+    document.getElementById("normalList").innerHTML = normal.map(d => renderCard(d, today, "")).join("");
+  } else {
+    normalSection.style.display = "none";
+  }
+
+  document.getElementById("emptyState").style.display = (active.length === 0) ? "block" : "none";
+
+  const archiveSection = document.getElementById("archiveSection");
+  if (archived.length) {
+    archiveSection.style.display = "block";
+    document.getElementById("archiveLabel").textContent = `対応済み・非表示（${archived.length}件）`;
+    const toggle = document.getElementById("archiveToggle");
+    toggle.setAttribute("aria-expanded", String(state.archiveOpen));
+    const list = document.getElementById("archiveList");
+    list.style.display = state.archiveOpen ? "grid" : "none";
+    list.innerHTML = archived.map(x => renderCard(x.deal, today, x.status)).join("");
+  } else {
+    archiveSection.style.display = "none";
+  }
+}
+
+function openSheet(id) {
+  const deal = DEALS.find(x => x.id === id);
+  if (!deal) return;
+  const today = getTodayJST();
+  const d = diffDays(deal.deadline, today);
+  const g = GENRE_META[deal.genre];
+  const st = getStatus(deal.id);
+
+  state.selectedId = id;
+  document.getElementById("sheetBadges").innerHTML = `
+    <span class="cat-name"><span class="cat-dot" style="background:${g.color}"></span>${g.label}</span>
+    ${d <= 1 ? `<span class="tag red">${d === 0 ? "今日まで" : "明日まで"}</span>` : `<span class="tag">あと${d}日</span>`}
+    <span class="tag">${escapeHtml(deal.effort)}</span>
+  `;
+  document.getElementById("sheetTitle").textContent = deal.title;
+  document.getElementById("sheetBenefit").textContent = deal.benefit;
+  document.getElementById("sheetFacts").innerHTML = `
+    <div><div class="fact-label">割引率</div><div class="fact-val">${escapeHtml(deal.discountText)}</div></div>
+    <div><div class="fact-label">差の大きさ</div><div class="fact-val">${escapeHtml(deal.impactText)}</div></div>
+    <div><div class="fact-label">形</div><div class="fact-val">${escapeHtml(deal.form)}</div></div>
+    <div><div class="fact-label">対象</div><div class="fact-val">${escapeHtml(deal.area)}</div></div>
+    <div><div class="fact-label">期限</div><div class="fact-val">${escapeHtml(deal.deadlineNote)}</div></div>
+    <div><div class="fact-label">手間</div><div class="fact-val">${escapeHtml(deal.effort)}</div></div>
+  `;
+  document.getElementById("sheetSteps").innerHTML = deal.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+  document.getElementById("sheetNote").textContent = deal.note;
+  document.getElementById("sheetLink").href = deal.url;
+
+  document.getElementById("sheetActions").innerHTML = st
+    ? `<button class="mini-btn" data-sheet-act="restore">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+         元に戻す
+       </button>`
+    : `<button class="mini-btn" data-sheet-act="skip">興味なし</button>
+       <button class="mini-btn primary" data-sheet-act="done">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
+         やった
+       </button>`;
+
+  document.getElementById("backdrop").classList.add("open");
+}
+
+function closeSheet() {
+  state.selectedId = null;
+  document.getElementById("backdrop").classList.remove("open");
+}
+
+// Event listeners
+document.getElementById("genreRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-genre]");
+  if (!b) return;
+  state.genre = b.dataset.genre;
+  saveUiState();
+  render();
+});
+document.getElementById("sortRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-sort]");
+  if (!b) return;
+  state.sort = b.dataset.sort;
+  saveUiState();
+  render();
+});
+document.getElementById("filterRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-flag]");
+  if (!b) return;
+  const k = b.dataset.flag;
+  state[k] = !state[k];
+  saveUiState();
+  render();
+});
+document.getElementById("archiveToggle").addEventListener("click", () => {
+  state.archiveOpen = !state.archiveOpen;
+  saveUiState();
+  render();
+});
+
+document.addEventListener("click", e => {
+  const actBtn = e.target.closest("[data-act]");
+  if (actBtn) {
+    e.stopPropagation();
+    const id = actBtn.dataset.id;
+    const act = actBtn.dataset.act;
+    setStatus(id, act === "restore" ? "" : act);
+    render();
+    return;
+  }
+  const sheetAct = e.target.closest("[data-sheet-act]");
+  if (sheetAct && state.selectedId) {
+    const act = sheetAct.dataset.sheetAct;
+    setStatus(state.selectedId, act === "restore" ? "" : act);
+    closeSheet();
+    render();
+    return;
+  }
+  const card = e.target.closest("[data-open]");
+  if (card) {
+    openSheet(card.dataset.open);
+    return;
+  }
+  if (e.target.id === "backdrop") closeSheet();
+});
+
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const data = { title: document.title, text: "今日の知らなきゃ損ボード（全国のお得まとめ）", url: location.href.split("#")[0] };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(data.url);
+    document.getElementById("shareBtn").textContent = "URLをコピーしました";
+  } catch {}
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+render();
+</script>
+</body>
+</html>

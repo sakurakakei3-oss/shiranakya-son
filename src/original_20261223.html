@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日の知らなきゃ損ボード</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --text: #111214;
+    --quiet: #646971;
+    --faint: #8F96A0;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --red: #C82333;
+    --red-bg: #FDECEE;
+    --amber: #9A5B00;
+    --amber-bg: #FEF4E2;
+    --green: #166534;
+    --green-bg: #E9F7EE;
+    --cat-food: #C2410C;
+    --cat-cvs: #0369A1;
+    --cat-point: #6D28D9;
+    --cat-daily: #0F766E;
+    --radius-card: 20px;
+    --radius-part: 12px;
+    --shadow-sheet: 0 8px 28px rgb(0 0 0 / .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF6B7A;
+      --red-bg: rgb(255 107 122 / .16);
+      --amber: #F5B951;
+      --amber-bg: rgb(245 185 81 / .15);
+      --green: #6EE7A0;
+      --green-bg: rgb(110 231 160 / .15);
+      --cat-food: #FB923C;
+      --cat-cvs: #38BDF8;
+      --cat-point: #A78BFA;
+      --cat-daily: #2DD4BF;
+      --shadow-sheet: 0 10px 32px rgb(0 0 0 / .45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Hiragino Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  body {
+    min-height: 100vh;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .glyph {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Header */
+  .top {
+    padding: 4px 2px 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .top h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .updated {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 58px;
+  }
+  .stat-num {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .stat-num.urgent { color: var(--red); }
+  .stat-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--quiet);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 36px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip.sub {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 12px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .chip.sub[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .row-label {
+    font-size: 11px;
+    color: var(--quiet);
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .section-count {
+    font-size: 12px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .urgent-banner {
+    background: var(--red-bg);
+    color: var(--red);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Deal list */
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .deal {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    width: 100%;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .deal:active { transform: scale(.985); }
+  .deal.is-done { opacity: .62; }
+  .deal-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .cat-name {
+    font-weight: 600;
+    color: var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .tag.red { background: var(--red-bg); color: var(--red); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+
+  .deal-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .deal-benefit {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .deal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .deal-pct {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .deal-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .mini-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    transition: transform 120ms ease-out;
+  }
+  .mini-btn:active { transform: scale(.96); }
+  .mini-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Empty */
+  .empty {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* Archive toggle */
+  .archive-btn {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius-card);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .archive-btn:active { transform: scale(.985); }
+
+  /* Disclaimer footer */
+  .footer-note {
+    margin: 20px 4px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--quiet);
+    text-align: center;
+  }
+
+  /* Sheet modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .42);
+    z-index: 40;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-sheet);
+  }
+  .sheet-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sheet-title {
+    margin: 4px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .icon-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-benefit {
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .fact-label {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-bottom: 2px;
+  }
+  .fact-val {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .sheet-sec {
+    margin-bottom: 14px;
+  }
+  .sheet-sec h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .note-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .src-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    border-radius: var(--radius-part);
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .sheet-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .sheet-actions .mini-btn {
+    height: 46px;
+    font-size: 14px;
+    border-radius: var(--radius-part);
+  }
+  .sheet-caution {
+    margin: 12px 0 0;
+    font-size: 11px;
+    color: var(--quiet);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>今日の知らなきゃ損ボード</h1>
+      <p class="updated" id="updatedLabel">2026年12月23日（水）更新 · 4ジャンル</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num urgent" id="statUrgent">0</span>
+        <span class="stat-label">今日・明日</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">表示中</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="並べ替えと絞り込み">
+    <div class="chip-row" id="genreRow">
+      <button class="chip" data-genre="all" aria-pressed="true">すべて</button>
+      <button class="chip" data-genre="food" aria-pressed="false">飲食</button>
+      <button class="chip" data-genre="cvs" aria-pressed="false">コンビニ</button>
+      <button class="chip" data-genre="point" aria-pressed="false">ポイント</button>
+      <button class="chip" data-genre="daily" aria-pressed="false">日用品</button>
+    </div>
+    <div class="chip-row" id="sortRow">
+      <span class="row-label">並べ替え</span>
+      <button class="chip sub" data-sort="deadline" aria-pressed="true">締切が近い順</button>
+      <button class="chip sub" data-sort="discount" aria-pressed="false">割引率が高い順</button>
+      <button class="chip sub" data-sort="impact" aria-pressed="false">差の大きさ順</button>
+      <button class="chip sub" data-sort="added" aria-pressed="false">新着順</button>
+    </div>
+    <div class="chip-row" id="filterRow">
+      <span class="row-label">絞り込み</span>
+      <button class="chip sub" data-flag="noEffort" aria-pressed="false">手間なしだけ</button>
+      <button class="chip sub" data-flag="national" aria-pressed="false">全国だけ</button>
+      <button class="chip sub" data-flag="guaranteed" aria-pressed="false">誰でも・全員・先着</button>
+    </div>
+  </section>
+
+  <div id="urgentSection" class="section" style="display:none">
+    <div class="urgent-banner">
+      <span>今日まで・明日まで</span>
+      <span id="urgentCountLabel">0件</span>
+    </div>
+    <div class="list" id="urgentList"></div>
+  </div>
+
+  <div id="normalSection" class="section">
+    <div class="section-head">
+      <h2>開催中の情報</h2>
+      <span class="section-count" id="normalCountLabel">0件</span>
+    </div>
+    <div class="list" id="normalList"></div>
+  </div>
+
+  <div id="emptyState" class="empty" style="display:none">
+    条件に合う情報は見つかりませんでした。絞り込みを外してみてください。
+  </div>
+
+  <div id="archiveSection" class="section" style="display:none; margin-top: 22px;">
+    <button class="archive-btn" id="archiveToggle" aria-expanded="false">
+      <span id="archiveLabel">対応済み・非表示（0件）</span>
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
+    <div class="list" id="archiveList" style="display:none"></div>
+  </div>
+
+  <p class="footer-note">
+    元記事に書かれている内容だけを集めています。期限切れの情報は自動で非表示になります。<br>
+    最後は公式で確かめてね。
+  </p>
+</div>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet">
+    <div class="sheet-top">
+      <div>
+        <div class="badges" id="sheetBadges"></div>
+        <h2 class="sheet-title" id="sheetTitle"></h2>
+      </div>
+      <button class="icon-btn" id="sheetClose" aria-label="閉じる">
+        <svg class="glyph" width="20" height="20" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-benefit" id="sheetBenefit"></div>
+    <div class="facts" id="sheetFacts"></div>
+    <div class="sheet-sec">
+      <h3>やり方</h3>
+      <ol class="steps" id="sheetSteps"></ol>
+    </div>
+    <div class="sheet-sec">
+      <h3>注意</h3>
+      <p class="note-text" id="sheetNote"></p>
+    </div>
+    <a class="src-link" id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>
+      <span>元の記事・公式案内を開く</span>
+    </a>
+    <div class="sheet-actions" id="sheetActions"></div>
+    <p class="sheet-caution">最後は公式で確かめてね</p>
+  </div>
+</div>
+
+<script>
+const BOARD_UPDATED = "2026年12月23日（水）更新 · 4ジャンル";
+
+// Verified active deals as of 2026-12-23 (JST)
+// impact: 1=ちょっと(〜300円), 2=まあまあ(〜1,000円), 3=かなり(1,000円〜・無料現品など)
+// discountPct: number when source states regular price/rate, null for 不明
+// form: "誰でも" | "全員プレゼント" | "先着" | "抽選"
+// effort: "なし" | "登録あり" | "応募あり" | "買い物が条件"
+const DEALS = [
+  {
+    id: "kurasushi-50th-qr-20261223",
+    title: "くら寿司 創業50年祭 一皿無料QRクーポン",
+    genre: "food",
+    benefit: "対象4商品（チーズケーキ・厳選ビントロ等）から好きな一皿が無料（例：200円→0円）",
+    discountPct: 100,
+    discountText: "100%（無料）",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-23",
+    deadlineNote: "12/23(水)まで",
+    effort: "登録あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "くら寿司公式アプリを開く",
+      "創業50年祭のQRクーポンを取得する",
+      "店頭の会計・注文で対象1皿に利用する"
+    ],
+    note: "対象商品は4商品から選択（店舗により内容が異なる場合あり）。利用条件はアプリ内で確認。",
+    url: "https://kupomiru.jp/"
+  },
+  {
+    id: "dominos-pizza-2nd-50off-20261223",
+    title: "ドミノ・ピザ お持ち帰り2枚目50%OFF／デリバリー20%OFF",
+    genre: "food",
+    benefit: "お持ち帰りでピザ全品2枚目が半額、デリバリーはピザ全品20%OFF",
+    discountPct: 50,
+    discountText: "最大50%",
+    impact: 3,
+    impactText: "かなり",
+    form: "誰でも",
+    deadline: "2026-12-23",
+    deadlineNote: "12/23(水)まで",
+    effort: "なし",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "注文サイト・アプリで持ち帰りまたはデリバリーを選択",
+      "該当クーポンを適用して注文する"
+    ],
+    note: "割引率と条件は持ち帰り・デリバリーで異なります。他の割引との併用不可の場合あり。",
+    url: "https://kupomiru.jp/free-coupon/"
+  },
+  {
+    id: "seven-kanro-gummy-20261223",
+    title: "セブン プライチ：ザ・ストロンググミ購入でピュレグミ1個無料",
+    genre: "cvs",
+    benefit: "カンロ ザ・ストロンググミ1個購入→ピュレグミ（グレープ／レモン）1個無料券",
+    discountPct: null,
+    discountText: "1個買うと1個無料",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-23",
+    deadlineNote: "発券は12/23(水)まで（引換12/24〜1/6）",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "12/23までにセブンで対象グミ（神濃グレープソーダ／神濃メロンソーダ）を購入",
+      "レシート下部の無料引換券を保管",
+      "12/24〜2027/1/6に有人レジでピュレグミ1個と引き換え"
+    ],
+    note: "他セール・割引券との併用不可。無人レジは対象外。",
+    url: "https://tokudoki.jp/guide/convenience-free-coupons.html"
+  },
+  {
+    id: "rakuten-daikanshasai-20261224",
+    title: "楽天大感謝祭 ショップ買いまわり最大10倍",
+    genre: "point",
+    benefit: "エントリー＆ショップ買いまわりでポイント最大10倍（＋SPU等）",
+    discountPct: null,
+    discountText: "不明（最大10倍）",
+    impact: 3,
+    impactText: "かなり",
+    form: "誰でも",
+    deadline: "2026-12-24",
+    deadlineNote: "12/24(木) 01:59まで",
+    effort: "登録あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "楽天市場のキャンペーンページでエントリー",
+      "12/24 01:59までに買いまわりで購入する"
+    ],
+    note: "実質深夜まで。上限ポイント数や対象条件は楽天公式で要確認。",
+    url: "https://otokuban.jp/campaigns/december-2026-campaigns"
+  },
+  {
+    id: "mcd-nugget-15pc-20261224",
+    title: "マクドナルド チキンマックナゲット15ピース 特別価格",
+    genre: "food",
+    benefit: "通常820円→540円（280円引き）",
+    discountPct: 34,
+    discountText: "34%",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-24",
+    deadlineNote: "12/24(木)まで",
+    effort: "登録あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "マック公式アプリのモバイルオーダーを開く",
+      "チキンマックナゲット15ピースのクーポンを選んで注文"
+    ],
+    note: "1度に2個まで。店頭注文・一部店舗は条件が異なる場合があります。",
+    url: "https://kupomiru.jp/"
+  },
+  {
+    id: "amazon-aupay-40pct-20261225",
+    title: "Amazon.co.jpでau PAY払い 最大40%還元",
+    genre: "point",
+    benefit: "初めて・久しぶりの利用で30%（上限1,000円）、利用中も10%。条件達成で＋10%（上限最大3,000円）",
+    discountPct: 40,
+    discountText: "最大40%",
+    impact: 3,
+    impactText: "かなり",
+    form: "誰でも",
+    deadline: "2026-12-25",
+    deadlineNote: "12/25(金)まで",
+    effort: "登録あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "au PAYのキャンペーンページでエントリー（決済後でも可）",
+      "12/25までにAmazon.co.jpでau PAY払いを選ぶ"
+    ],
+    note: "2027/1/8までに売上伝票がKDDIへ届いた決済のみ対象。",
+    url: "https://otokuban.jp/campaigns/december-2026-campaigns"
+  },
+  {
+    id: "sushiro-otoro-half-20261227",
+    title: "スシロー 特ネタ大とろ 半額フェア",
+    genre: "food",
+    benefit: "特ネタ大とろ 税込360円〜→税込180円〜（半額）",
+    discountPct: 50,
+    discountText: "50%",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-27",
+    deadlineNote: "12/27(日)まで",
+    effort: "なし",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "対象期間中に全国のスシローへ行く",
+      "特ネタ大とろを注文する"
+    ],
+    note: "数量限定・なくなり次第終了。都市型店舗などは価格が異なります。",
+    url: "https://bentoinfo.com/campaigns/"
+  },
+  {
+    id: "shabuyo-xmas-10off-20261227",
+    title: "しゃぶ葉 クリスマス特別 全コース10%OFF",
+    genre: "food",
+    benefit: "すかいらーくアプリクーポンでランチ・ディナー全コース会計10%OFF",
+    discountPct: 10,
+    discountText: "10%",
+    impact: 2,
+    impactText: "まあまあ",
+    form: "誰でも",
+    deadline: "2026-12-27",
+    deadlineNote: "12/27(日)まで",
+    effort: "登録あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "すかいらーく公式アプリを開く",
+      "しゃぶ葉の10%OFFクーポンを表示して会計時に提示"
+    ],
+    note: "宴会コース・学生限定食べ放題コースは対象外。",
+    url: "https://bentoinfo.com/campaigns/"
+  },
+  {
+    id: "karayoshi-karaage-half-20261227",
+    title: "から好し お持ち帰り「大判から揚げ」半額",
+    genre: "food",
+    benefit: "通常550円→269円（281円引き・お持ち帰り限定）",
+    discountPct: 51,
+    discountText: "51%",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-27",
+    deadlineNote: "12/27(日)まで",
+    effort: "なし",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "から好しの持ち帰り注文（店頭・アプリ等）を開く",
+      "半額対象の大判から揚げを選ぶ"
+    ],
+    note: "お持ち帰り限定クーポンです。実施状況は公式アプリで確認。",
+    url: "https://kupomiru.jp/"
+  },
+  {
+    id: "paypay-scratch-20261227",
+    title: "超PayPay祭「PayPayスクラッチくじ」",
+    genre: "point",
+    benefit: "200円以上の決済で抽選（1等100%・2等5%・3等0.5%、上限10万pt）",
+    discountPct: null,
+    discountText: "抽選で最大100%",
+    impact: 3,
+    impactText: "かなり",
+    form: "抽選",
+    deadline: "2026-12-27",
+    deadlineNote: "12/27(日)まで",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "PayPayの本人確認を済ませる",
+      "対象店舗で200円以上のPayPay決済をしてスクラッチを削る"
+    ],
+    note: "本人確認が必須。支払い方法により当選確率が異なります。",
+    url: "https://storeguide.proguide.co.jp/data/14425/"
+  },
+  {
+    id: "rakutenpay-last-sunday-20261227",
+    title: "楽天ペイ 毎月最終日曜 最大10%還元（最終回）",
+    genre: "point",
+    benefit: "西友・ツルハ・サンドラッグ等の対象店で最大10%還元（特典上限2,000pt）",
+    discountPct: 10,
+    discountText: "最大10%",
+    impact: 3,
+    impactText: "かなり",
+    form: "誰でも",
+    deadline: "2026-12-27",
+    deadlineNote: "12/27(日)限定",
+    effort: "なし",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "エントリー不要で12/27(日)に対象店舗（61社）へ行く",
+      "楽天ペイのコード・QR払いまたはセルフ払いで会計"
+    ],
+    note: "タッチ決済・楽天ポイントカード提示のみ・Suicaは対象外。",
+    url: "https://storeguide.proguide.co.jp/data/14425/"
+  },
+  {
+    id: "aupay-superchance-20261231",
+    title: "au PAY 超チャンス！抽選で最大10万ポイント",
+    genre: "point",
+    benefit: "街＋ネットの合計1万円以上で抽選。10万円以上で10万pt（10名）／5万円以上で2.5万pt（200名）／2万円以上で4,000pt（250名）／1万円以上で1,000pt（1,000名）",
+    discountPct: null,
+    discountText: "最大10万pt",
+    impact: 2,
+    impactText: "そこそこ",
+    form: "抽選",
+    deadline: "2026-12-31",
+    deadlineNote: "12/31(木)まで",
+    effort: "エントリー要",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-24",
+    steps: [
+      "キャンペーンにエントリーする",
+      "期間中にau PAY（コード支払い）とネットの両方を使い合計1万円以上支払う",
+      "Pontaパス会員はアプリログインで当選確率10倍"
+    ],
+    note: "ポイント付与は2027年2月末頃の予定。エントリー必須。",
+    url: "https://storeguide.proguide.co.jp/data/14425/"
+  },
+  {
+    id: "seven-drinks-3set-20261228",
+    title: "セブン プライチ：特水・ヘルシア・三ツ矢で1本無料券",
+    genre: "cvs",
+    benefit: "特水→天然水1L、ヘルシア→生茶600ml、三ツ矢冬の贅沢→三ツ矢サイダー500ml",
+    discountPct: null,
+    discountText: "1本買うと1本無料",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-28",
+    deadlineNote: "発券12/28(月)まで（引換12/29〜1/11）",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-22",
+    steps: [
+      "12/28までにセブンで対象飲料を購入する",
+      "レシート下部の無料引換券を保管",
+      "12/29〜2027/1/11に有人レジで引き換える"
+    ],
+    note: "無人レジ不可。他のセール・割引券との併用不可。7NOWは一部対象外。",
+    url: "https://tokudoki.jp/guide/convenience-free-coupons.html"
+  },
+  {
+    id: "lawson-4set-20261228",
+    title: "ローソン 1個買うと1個無料（ガーナ・忍者めし・栄養ドリンク）",
+    genre: "cvs",
+    benefit: "プレミアムガーナ→ポップジョイ、忍者めし鋼→同商品、キューピーコーワ・リポビタンゼリー等4組",
+    discountPct: null,
+    discountText: "1個買うと1個無料",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-28",
+    deadlineNote: "発券12/28(月)まで（引換12/29〜1/4）",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-22",
+    steps: [
+      "12/28までにローソンで対象商品を購入する",
+      "レシートの無料引換券を保管",
+      "12/29〜2027/1/4にレジで引き換える"
+    ],
+    note: "ローソンストア100・Lミニマート・スマホレジは対象外。菓子は持ち帰り限定。",
+    url: "https://tokudoki.jp/guide/convenience-free-coupons.html"
+  },
+  {
+    id: "famima-2set-20261228",
+    title: "ファミマ 1個買うと1個無料（ドデカミンBIG／UCCブラック無糖）",
+    genre: "cvs",
+    benefit: "ドデカミンBIG 600ml（紙券）／UCCブラック無糖 185g（ファミペイ提示）が各1本無料",
+    discountPct: null,
+    discountText: "1本買うと1本無料",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "誰でも",
+    deadline: "2026-12-28",
+    deadlineNote: "発券12/28(月)まで（引換12/29〜1/4）",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-22",
+    steps: [
+      "12/28までにファミマで対象飲料を購入（UCCはファミペイ提示）",
+      "12/29〜2027/1/4に無料券を使って引き換える"
+    ],
+    note: "ドデカミンは朝7時ごろ開始。ファミペイ券は反映に約6時間かかる場合あり。",
+    url: "https://tokudoki.jp/guide/convenience-free-coupons.html"
+  },
+  {
+    id: "anua-cream-500-20261228",
+    title: "Anua オーバーナイトクリーム 現品プレゼント",
+    genre: "daily",
+    benefit: "PDRNコラーゲンペプチドオーバーナイトクリーム現品を500名様に抽選プレゼント",
+    discountPct: 100,
+    discountText: "無料（現品抽選）",
+    impact: 3,
+    impactText: "かなり",
+    form: "抽選",
+    deadline: "2026-12-28",
+    deadlineNote: "12/28(月)まで",
+    effort: "応募あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-22",
+    steps: [
+      "@cosme（アットコスメ）にログイン・会員登録",
+      "プレゼントページからAnua企画を選んで応募"
+    ],
+    note: "抽選500名。メンバー登録が必要です。",
+    url: "https://www.cosme.net/present/"
+  },
+  {
+    id: "curel-base-milk-500-20261229",
+    title: "キュレル カラーベースミルク 現品3色セット",
+    genre: "daily",
+    benefit: "潤浸保湿 カラーベースミルク30ml×3色セットを500名様に抽選プレゼント",
+    discountPct: 100,
+    discountText: "無料（現品抽選）",
+    impact: 3,
+    impactText: "かなり",
+    form: "抽選",
+    deadline: "2026-12-29",
+    deadlineNote: "12/29(火) 23:59まで",
+    effort: "応募あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "@cosmeプロデュースメンバーでログイン",
+      "アンケートに回答して応募する"
+    ],
+    note: "抽選500名。当選者のみ発送。",
+    url: "https://sample.cosmeview.com/25406/"
+  },
+  {
+    id: "weltec-concool-4500-20261231",
+    title: "ウエルテック コンクールF ミニサンプル4本セット",
+    genre: "daily",
+    benefit: "コンクールF ミニサンプル4本セットを4,500名様に抽選プレゼント",
+    discountPct: 100,
+    discountText: "無料（抽選）",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "抽選",
+    deadline: "2026-12-31",
+    deadlineNote: "12/31(木) 23:59まで",
+    effort: "応募あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "公式キャンペーンの応募フォームを開く",
+      "必要事項を入力して応募する"
+    ],
+    note: "4,500名当選で比較的当たりやすい企画です。",
+    url: "https://kensho-nikki.com/blog/kensho-sample-other/"
+  },
+  {
+    id: "kao-8x4men-all-20261231",
+    title: "花王 8×4 MEN デオドラントパテ 無料サンプル",
+    genre: "daily",
+    benefit: "両脇1回分サンプルを応募者全員にプレゼント",
+    discountPct: 100,
+    discountText: "無料（全員）",
+    impact: 1,
+    impactText: "ちょっと",
+    form: "全員プレゼント",
+    deadline: "2026-12-31",
+    deadlineNote: "12/31(木)まで",
+    effort: "応募あり",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "申込フォームでアンケートに回答",
+      "お届け先情報を入力して申し込む（約1か月で発送）"
+    ],
+    note: "お一人様1回限り。家族（夫など）用に申し込むのも可。",
+    url: "https://ichitokunavi.com/free-deals-202612/"
+  },
+  {
+    id: "seven-paypay-jumbo-20270103",
+    title: "セブン-イレブン PayPayジャンボ（12/26開始）",
+    genre: "cvs",
+    benefit: "税込700円以上のPayPay決済で1等100%・2等5%・3等0.5%が必ず当たる抽選",
+    discountPct: null,
+    discountText: "抽選で最大100%",
+    impact: 3,
+    impactText: "かなり",
+    form: "抽選",
+    deadline: "2027-01-03",
+    deadlineNote: "12/26(土)〜2027/1/3(日)",
+    effort: "買い物が条件",
+    area: "全国",
+    national: true,
+    addedAt: "2026-12-23",
+    steps: [
+      "12/26〜1/3にセブンで税込700円以上を買い物",
+      "PayPay（またはアプリ連携PayPay）で決済する"
+    ],
+    note: "タバコ購入分・クレジットカード・PayPay商品券は対象外。上限10万pt。",
+    url: "https://www.itmedia.co.jp/mobile/articles/2612/21/news072.html"
+  }
+];
+
+const GENRE_META = {
+  food:  { label: "飲食", color: "var(--cat-food)" },
+  cvs:   { label: "コンビニ", color: "var(--cat-cvs)" },
+  point: { label: "ポイント", color: "var(--cat-point)" },
+  daily: { label: "日用品", color: "var(--cat-daily)" }
+};
+
+function getTodayJST() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function diffDays(targetYmd, todayYmd) {
+  const [ty, tm, td] = todayYmd.split("-").map(Number);
+  const [ey, em, ed] = targetYmd.split("-").map(Number);
+  const t = Date.UTC(ty, tm - 1, td);
+  const e = Date.UTC(ey, em - 1, ed);
+  return Math.round((e - t) / 86400000);
+}
+
+function getStatus(id) {
+  try { return localStorage.getItem("deal_status_" + id) || ""; } catch { return ""; }
+}
+function setStatus(id, val) {
+  try {
+    if (!val) localStorage.removeItem("deal_status_" + id);
+    else localStorage.setItem("deal_status_" + id, val);
+  } catch {}
+}
+
+let state = {
+  genre: "all",
+  sort: "deadline",
+  noEffort: false,
+  national: false,
+  guaranteed: false,
+  archiveOpen: false,
+  selectedId: null
+};
+
+try {
+  const saved = sessionStorage.getItem("deals_ui_state");
+  if (saved) Object.assign(state, JSON.parse(saved), { selectedId: null });
+} catch {}
+
+function saveUiState() {
+  try {
+    sessionStorage.setItem("deals_ui_state", JSON.stringify({
+      genre: state.genre,
+      sort: state.sort,
+      noEffort: state.noEffort,
+      national: state.national,
+      guaranteed: state.guaranteed,
+      archiveOpen: state.archiveOpen
+    }));
+  } catch {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function sortDeals(list) {
+  const arr = list.slice();
+  if (state.sort === "deadline") {
+    arr.sort((a, b) => a.deadline.localeCompare(b.deadline) || b.impact - a.impact);
+  } else if (state.sort === "discount") {
+    arr.sort((a, b) => (b.discountPct ?? -1) - (a.discountPct ?? -1) || a.deadline.localeCompare(b.deadline));
+  } else if (state.sort === "impact") {
+    arr.sort((a, b) => b.impact - a.impact || a.deadline.localeCompare(b.deadline));
+  } else if (state.sort === "added") {
+    arr.sort((a, b) => b.addedAt.localeCompare(a.addedAt) || a.deadline.localeCompare(b.deadline));
+  }
+  return arr;
+}
+
+function renderCard(deal, today, status) {
+  const g = GENRE_META[deal.genre];
+  const d = diffDays(deal.deadline, today);
+  const dueTag = d === 0
+    ? '<span class="tag red">今日まで</span>'
+    : d === 1
+      ? '<span class="tag red">明日まで</span>'
+      : `<span class="tag">あと${d}日</span>`;
+
+  const actionHtml = status
+    ? `<button class="mini-btn" data-act="restore" data-id="${deal.id}">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+         戻す（${status === "done" ? "やった" : "興味なし"}）
+       </button>`
+    : `<button class="mini-btn" data-act="skip" data-id="${deal.id}">興味なし</button>
+       <button class="mini-btn primary" data-act="done" data-id="${deal.id}">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
+         やった
+       </button>`;
+
+  return `
+    <div class="deal ${status ? "is-done" : ""}" data-open="${deal.id}" role="button" tabindex="0">
+      <div class="deal-meta">
+        <div class="badges">
+          <span class="cat-name"><span class="cat-dot" style="background:${g.color}"></span>${g.label}</span>
+          ${dueTag}
+          ${deal.effort === "なし" ? '<span class="tag green">手間なし</span>' : ""}
+          ${!deal.national ? `<span class="tag amber">${escapeHtml(deal.area)}</span>` : ""}
+        </div>
+      </div>
+      <h3 class="deal-title">${escapeHtml(deal.title)}</h3>
+      <p class="deal-benefit">${escapeHtml(deal.benefit)}</p>
+      <div class="deal-foot">
+        <span class="deal-pct">${escapeHtml(deal.discountText)}</span>
+        <span>${escapeHtml(deal.form)} · 差:${escapeHtml(deal.impactText)}</span>
+      </div>
+      <div class="deal-actions">${actionHtml}</div>
+    </div>`;
+}
+
+function render() {
+  const today = getTodayJST();
+  document.getElementById("updatedLabel").textContent = BOARD_UPDATED;
+
+  // Sync chip UI
+  document.querySelectorAll("[data-genre]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.genre === state.genre))
+  );
+  document.querySelectorAll("[data-sort]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort))
+  );
+  document.querySelectorAll("[data-flag]").forEach(b =>
+    b.setAttribute("aria-pressed", String(!!state[b.dataset.flag]))
+  );
+
+  // Filter out expired deals automatically
+  const live = DEALS.filter(deal => diffDays(deal.deadline, today) >= 0);
+
+  const filtered = live.filter(deal => {
+    if (state.genre !== "all" && deal.genre !== state.genre) return false;
+    if (state.noEffort && deal.effort !== "なし") return false;
+    if (state.national && !deal.national) return false;
+    if (state.guaranteed && deal.form === "抽選") return false;
+    return true;
+  });
+
+  const active = [];
+  const archived = [];
+  for (const d of filtered) {
+    const st = getStatus(d.id);
+    if (st) archived.push({ deal: d, status: st });
+    else active.push(d);
+  }
+
+  const urgent = sortDeals(active.filter(d => diffDays(d.deadline, today) <= 1));
+  const normal = sortDeals(active.filter(d => diffDays(d.deadline, today) > 1));
+
+  document.getElementById("statUrgent").textContent = urgent.length;
+  document.getElementById("statTotal").textContent = active.length;
+
+  const urgentSection = document.getElementById("urgentSection");
+  if (urgent.length) {
+    urgentSection.style.display = "block";
+    document.getElementById("urgentCountLabel").textContent = `${urgent.length}件`;
+    document.getElementById("urgentList").innerHTML = urgent.map(d => renderCard(d, today, "")).join("");
+  } else {
+    urgentSection.style.display = "none";
+  }
+
+  const normalSection = document.getElementById("normalSection");
+  if (normal.length) {
+    normalSection.style.display = "block";
+    document.getElementById("normalCountLabel").textContent = `${normal.length}件`;
+    document.getElementById("normalList").innerHTML = normal.map(d => renderCard(d, today, "")).join("");
+  } else {
+    normalSection.style.display = "none";
+  }
+
+  document.getElementById("emptyState").style.display = (active.length === 0) ? "block" : "none";
+
+  const archiveSection = document.getElementById("archiveSection");
+  if (archived.length) {
+    archiveSection.style.display = "block";
+    document.getElementById("archiveLabel").textContent = `対応済み・非表示（${archived.length}件）`;
+    const toggle = document.getElementById("archiveToggle");
+    toggle.setAttribute("aria-expanded", String(state.archiveOpen));
+    const list = document.getElementById("archiveList");
+    list.style.display = state.archiveOpen ? "grid" : "none";
+    list.innerHTML = archived.map(x => renderCard(x.deal, today, x.status)).join("");
+  } else {
+    archiveSection.style.display = "none";
+  }
+}
+
+function openSheet(id) {
+  const deal = DEALS.find(x => x.id === id);
+  if (!deal) return;
+  const today = getTodayJST();
+  const d = diffDays(deal.deadline, today);
+  const g = GENRE_META[deal.genre];
+  const st = getStatus(deal.id);
+
+  state.selectedId = id;
+  document.getElementById("sheetBadges").innerHTML = `
+    <span class="cat-name"><span class="cat-dot" style="background:${g.color}"></span>${g.label}</span>
+    ${d <= 1 ? `<span class="tag red">${d === 0 ? "今日まで" : "明日まで"}</span>` : `<span class="tag">あと${d}日</span>`}
+    <span class="tag">${escapeHtml(deal.effort)}</span>
+  `;
+  document.getElementById("sheetTitle").textContent = deal.title;
+  document.getElementById("sheetBenefit").textContent = deal.benefit;
+  document.getElementById("sheetFacts").innerHTML = `
+    <div><div class="fact-label">割引率</div><div class="fact-val">${escapeHtml(deal.discountText)}</div></div>
+    <div><div class="fact-label">差の大きさ</div><div class="fact-val">${escapeHtml(deal.impactText)}</div></div>
+    <div><div class="fact-label">形</div><div class="fact-val">${escapeHtml(deal.form)}</div></div>
+    <div><div class="fact-label">対象</div><div class="fact-val">${escapeHtml(deal.area)}</div></div>
+    <div><div class="fact-label">期限</div><div class="fact-val">${escapeHtml(deal.deadlineNote)}</div></div>
+    <div><div class="fact-label">手間</div><div class="fact-val">${escapeHtml(deal.effort)}</div></div>
+  `;
+  document.getElementById("sheetSteps").innerHTML = deal.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+  document.getElementById("sheetNote").textContent = deal.note;
+  document.getElementById("sheetLink").href = deal.url;
+
+  document.getElementById("sheetActions").innerHTML = st
+    ? `<button class="mini-btn" data-sheet-act="restore">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+         元に戻す
+       </button>`
+    : `<button class="mini-btn" data-sheet-act="skip">興味なし</button>
+       <button class="mini-btn primary" data-sheet-act="done">
+         <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
+         やった
+       </button>`;
+
+  document.getElementById("backdrop").classList.add("open");
+}
+
+function closeSheet() {
+  state.selectedId = null;
+  document.getElementById("backdrop").classList.remove("open");
+}
+
+// Event listeners
+document.getElementById("genreRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-genre]");
+  if (!b) return;
+  state.genre = b.dataset.genre;
+  saveUiState();
+  render();
+});
+document.getElementById("sortRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-sort]");
+  if (!b) return;
+  state.sort = b.dataset.sort;
+  saveUiState();
+  render();
+});
+document.getElementById("filterRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-flag]");
+  if (!b) return;
+  const k = b.dataset.flag;
+  state[k] = !state[k];
+  saveUiState();
+  render();
+});
+document.getElementById("archiveToggle").addEventListener("click", () => {
+  state.archiveOpen = !state.archiveOpen;
+  saveUiState();
+  render();
+});
+
+document.addEventListener("click", e => {
+  const actBtn = e.target.closest("[data-act]");
+  if (actBtn) {
+    e.stopPropagation();
+    const id = actBtn.dataset.id;
+    const act = actBtn.dataset.act;
+    setStatus(id, act === "restore" ? "" : act);
+    render();
+    return;
+  }
+  const sheetAct = e.target.closest("[data-sheet-act]");
+  if (sheetAct && state.selectedId) {
+    const act = sheetAct.dataset.sheetAct;
+    setStatus(state.selectedId, act === "restore" ? "" : act);
+    closeSheet();
+    render();
+    return;
+  }
+  const card = e.target.closest("[data-open]");
+  if (card) {
+    openSheet(card.dataset.open);
+    return;
+  }
+  if (e.target.id === "backdrop") closeSheet();
+});
+
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+
+render();
+</script>
+</body>
+</html>
