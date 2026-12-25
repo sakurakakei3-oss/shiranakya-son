@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "deals": [
     {
-      "id": "amazon-aupay-40pct-20261225",
-      "title": "Amazon.co.jpでau PAY払い 最大40%還元",
-      "genre": "point",
-      "benefit": "初めて・久しぶりの利用で30%（上限1,000円）、利用中も10%。条件達成で＋10%（上限最大3,000円）",
-      "discountPct": 40,
-      "discountText": "最大40%",
-      "impact": 3,
-      "impactText": "かなり",
+      "id": "kura-chutoro-udon-free-20270114",
+      "title": "くら寿司 厳選中とろ／きつねうどん 無料クーポン",
+      "genre": "food",
+      "benefit": "1会計税込1,000円以上で、厳選中とろ（一貫）またはきつねうどんが無料（どちらか1日1回）",
+      "discountPct": null,
+      "discountText": "無料",
+      "impact": 1,
+      "impactText": "ちょっと",
       "form": "誰でも",
-      "deadline": "2026-12-25",
-      "deadlineNote": "12/25(金)まで",
+      "deadline": "2027-01-14",
+      "deadlineNote": "12/26(土)〜1/14(木)",
       "effort": "登録あり",
       "area": "全国",
       "national": true,
-      "addedAt": "2026-12-23",
+      "addedAt": "2026-12-26",
       "steps": [
-        "au PAYのキャンペーンページでエントリー（決済後でも可）",
-        "12/25までにAmazon.co.jpでau PAY払いを選ぶ"
+        "店頭のQRコードか公式サイトでクーポンを取得",
+        "1,000円以上の会計時に利用する"
       ],
-      "note": "2027/1/8までに売上伝票がKDDIへ届いた決済のみ対象。",
-      "url": "https://otokuban.jp/campaigns/december-2026-campaigns"
+      "note": "お持ち帰り不可。クーポンは1日1回のみ使用可。",
+      "url": "https://kyodonewsprwire.jp/release/202612182664"
     },
     {
       "id": "sushiro-otoro-half-20261227",
