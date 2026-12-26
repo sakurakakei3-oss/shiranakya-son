@@ -1,6 +1,29 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "deals": [
+    {
+      "id": "gusto-newyear-setcoupon-20270104",
+      "title": "ガスト 年末年始 わいわい乾杯フェス（セットクーポン）",
+      "genre": "food",
+      "benefit": "人気メニュー・おつまみ・ドリンクの組み合わせがお得になるセットクーポンを配布（店内飲食限定）",
+      "discountPct": null,
+      "discountText": "セットでお得",
+      "impact": 1,
+      "impactText": "ちょっと",
+      "form": "誰でも",
+      "deadline": "2027-01-04",
+      "deadlineNote": "12/22(火)〜1/4(月)",
+      "effort": "登録あり",
+      "area": "全国",
+      "national": true,
+      "addedAt": "2026-12-27",
+      "steps": [
+        "すかいらーくアプリ・ガスト公式X・公式Instagramでクーポンを取得",
+        "店内飲食の会計時に提示する"
+      ],
+      "note": "店内飲食限定。クーポンの具体的な割引内容は公式で確認してください。",
+      "url": "https://gourmet.watch.impress.co.jp/docs/news/2166579.html"
+    },
     {
       "id": "kura-chutoro-udon-free-20270114",
       "title": "くら寿司 厳選中とろ／きつねうどん 無料クーポン",
