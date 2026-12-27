@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "deals": [
     {
       "id": "gusto-newyear-setcoupon-20270104",
@@ -48,119 +48,28 @@
       "url": "https://kyodonewsprwire.jp/release/202612182664"
     },
     {
-      "id": "sushiro-otoro-half-20261227",
-      "title": "スシロー 特ネタ大とろ 半額フェア",
-      "genre": "food",
-      "benefit": "特ネタ大とろ 税込360円〜→税込180円〜（半額）",
-      "discountPct": 50,
-      "discountText": "50%",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "誰でも",
-      "deadline": "2026-12-27",
-      "deadlineNote": "12/27(日)まで",
-      "effort": "なし",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "対象期間中に全国のスシローへ行く",
-        "特ネタ大とろを注文する"
-      ],
-      "note": "数量限定・なくなり次第終了。都市型店舗などは価格が異なります。",
-      "url": "https://bentoinfo.com/campaigns/"
-    },
-    {
-      "id": "shabuyo-xmas-10off-20261227",
-      "title": "しゃぶ葉 クリスマス特別 全コース10%OFF",
-      "genre": "food",
-      "benefit": "すかいらーくアプリクーポンでランチ・ディナー全コース会計10%OFF",
-      "discountPct": 10,
-      "discountText": "10%",
-      "impact": 2,
-      "impactText": "まあまあ",
-      "form": "誰でも",
-      "deadline": "2026-12-27",
-      "deadlineNote": "12/27(日)まで",
-      "effort": "登録あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "すかいらーく公式アプリを開く",
-        "しゃぶ葉の10%OFFクーポンを表示して会計時に提示"
-      ],
-      "note": "宴会コース・学生限定食べ放題コースは対象外。",
-      "url": "https://bentoinfo.com/campaigns/"
-    },
-    {
-      "id": "karayoshi-karaage-half-20261227",
-      "title": "から好し お持ち帰り「大判から揚げ」半額",
-      "genre": "food",
-      "benefit": "通常550円→269円（281円引き・お持ち帰り限定）",
-      "discountPct": 51,
-      "discountText": "51%",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "誰でも",
-      "deadline": "2026-12-27",
-      "deadlineNote": "12/27(日)まで",
-      "effort": "なし",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "から好しの持ち帰り注文（店頭・アプリ等）を開く",
-        "半額対象の大判から揚げを選ぶ"
-      ],
-      "note": "お持ち帰り限定クーポンです。実施状況は公式アプリで確認。",
-      "url": "https://kupomiru.jp/"
-    },
-    {
-      "id": "paypay-scratch-20261227",
-      "title": "超PayPay祭「PayPayスクラッチくじ」",
-      "genre": "point",
-      "benefit": "200円以上の決済で抽選（1等100%・2等5%・3等0.5%、上限10万pt）",
+      "id": "famima-hotdrink-coupon-20270301",
+      "title": "ファミマ 対象ホット飲料を買うと次回使える割引クーポン",
+      "genre": "cvs",
+      "benefit": "対象のホット飲料を1点買うと次回使える50円引きのレシートクーポンがもらえる。アプリのバーコードをスキャンすると60円引きファミペイクーポンも追加配信",
       "discountPct": null,
-      "discountText": "抽選で最大100%",
-      "impact": 3,
-      "impactText": "かなり",
-      "form": "抽選",
-      "deadline": "2026-12-27",
-      "deadlineNote": "12/27(日)まで",
+      "discountText": "次回50〜60円引き",
+      "impact": 1,
+      "impactText": "ちょっと",
+      "form": "誰でも",
+      "deadline": "2027-03-01",
+      "deadlineNote": "12/15(火)〜2027/3/1(月)",
       "effort": "買い物が条件",
       "area": "全国",
       "national": true,
-      "addedAt": "2026-12-23",
+      "addedAt": "2026-12-28",
       "steps": [
-        "PayPayの本人確認を済ませる",
-        "対象店舗で200円以上のPayPay決済をしてスクラッチを削る"
+        "対象のホット飲料を1点購入する",
+        "レシートクーポンを受け取り次回の会計で使う",
+        "ファミマアプリのバーコードをスキャンすると60円引きクーポンも配信"
       ],
-      "note": "本人確認が必須。支払い方法により当選確率が異なります。",
-      "url": "https://storeguide.proguide.co.jp/data/14425/"
-    },
-    {
-      "id": "rakutenpay-last-sunday-20261227",
-      "title": "楽天ペイ 毎月最終日曜 最大10%還元（最終回）",
-      "genre": "point",
-      "benefit": "西友・ツルハ・サンドラッグ等の対象店で最大10%還元（特典上限2,000pt）",
-      "discountPct": 10,
-      "discountText": "最大10%",
-      "impact": 3,
-      "impactText": "かなり",
-      "form": "誰でも",
-      "deadline": "2026-12-27",
-      "deadlineNote": "12/27(日)限定",
-      "effort": "なし",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "エントリー不要で12/27(日)に対象店舗（61社）へ行く",
-        "楽天ペイのコード・QR払いまたはセルフ払いで会計"
-      ],
-      "note": "タッチ決済・楽天ポイントカード提示のみ・Suicaは対象外。",
-      "url": "https://storeguide.proguide.co.jp/data/14425/"
+      "note": "対象商品・配信条件は公式ページで確認してください。",
+      "url": "https://www.family.co.jp/campaign/spot/famipay-mustbuy_hot-drink_cp.html"
     },
     {
       "id": "aupay-superchance-20261231",
