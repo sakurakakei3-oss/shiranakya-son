@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "deals": [
     {
       "id": "gusto-newyear-setcoupon-20270104",
@@ -94,100 +94,6 @@
       ],
       "note": "ポイント付与は2027年2月末頃の予定。エントリー必須。",
       "url": "https://storeguide.proguide.co.jp/data/14425/"
-    },
-    {
-      "id": "seven-drinks-3set-20261228",
-      "title": "セブン プライチ：特水・ヘルシア・三ツ矢で1本無料券",
-      "genre": "cvs",
-      "benefit": "特水→天然水1L、ヘルシア→生茶600ml、三ツ矢冬の贅沢→三ツ矢サイダー500ml",
-      "discountPct": null,
-      "discountText": "1本買うと1本無料",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "誰でも",
-      "deadline": "2026-12-28",
-      "deadlineNote": "発券12/28(月)まで（引換12/29〜1/11）",
-      "effort": "買い物が条件",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-22",
-      "steps": [
-        "12/28までにセブンで対象飲料を購入する",
-        "レシート下部の無料引換券を保管",
-        "12/29〜2027/1/11に有人レジで引き換える"
-      ],
-      "note": "無人レジ不可。他のセール・割引券との併用不可。7NOWは一部対象外。",
-      "url": "https://tokudoki.jp/guide/convenience-free-coupons.html"
-    },
-    {
-      "id": "lawson-4set-20261228",
-      "title": "ローソン 1個買うと1個無料（ガーナ・忍者めし・栄養ドリンク）",
-      "genre": "cvs",
-      "benefit": "プレミアムガーナ→ポップジョイ、忍者めし鋼→同商品、キューピーコーワ・リポビタンゼリー等4組",
-      "discountPct": null,
-      "discountText": "1個買うと1個無料",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "誰でも",
-      "deadline": "2026-12-28",
-      "deadlineNote": "発券12/28(月)まで（引換12/29〜1/4）",
-      "effort": "買い物が条件",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-22",
-      "steps": [
-        "12/28までにローソンで対象商品を購入する",
-        "レシートの無料引換券を保管",
-        "12/29〜2027/1/4にレジで引き換える"
-      ],
-      "note": "ローソンストア100・Lミニマート・スマホレジは対象外。菓子は持ち帰り限定。",
-      "url": "https://tokudoki.jp/guide/convenience-free-coupons.html"
-    },
-    {
-      "id": "famima-2set-20261228",
-      "title": "ファミマ 1個買うと1個無料（ドデカミンBIG／UCCブラック無糖）",
-      "genre": "cvs",
-      "benefit": "ドデカミンBIG 600ml（紙券）／UCCブラック無糖 185g（ファミペイ提示）が各1本無料",
-      "discountPct": null,
-      "discountText": "1本買うと1本無料",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "誰でも",
-      "deadline": "2026-12-28",
-      "deadlineNote": "発券12/28(月)まで（引換12/29〜1/4）",
-      "effort": "買い物が条件",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-22",
-      "steps": [
-        "12/28までにファミマで対象飲料を購入（UCCはファミペイ提示）",
-        "12/29〜2027/1/4に無料券を使って引き換える"
-      ],
-      "note": "ドデカミンは朝7時ごろ開始。ファミペイ券は反映に約6時間かかる場合あり。",
-      "url": "https://tokudoki.jp/guide/convenience-free-coupons.html"
-    },
-    {
-      "id": "anua-cream-500-20261228",
-      "title": "Anua オーバーナイトクリーム 現品プレゼント",
-      "genre": "daily",
-      "benefit": "PDRNコラーゲンペプチドオーバーナイトクリーム現品を500名様に抽選プレゼント",
-      "discountPct": 100,
-      "discountText": "無料（現品抽選）",
-      "impact": 3,
-      "impactText": "かなり",
-      "form": "抽選",
-      "deadline": "2026-12-28",
-      "deadlineNote": "12/28(月)まで",
-      "effort": "応募あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-22",
-      "steps": [
-        "@cosme（アットコスメ）にログイン・会員登録",
-        "プレゼントページからAnua企画を選んで応募"
-      ],
-      "note": "抽選500名。メンバー登録が必要です。",
-      "url": "https://www.cosme.net/present/"
     },
     {
       "id": "curel-base-milk-500-20261229",
