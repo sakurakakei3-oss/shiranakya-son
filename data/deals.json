@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "deals": [
     {
       "id": "gusto-newyear-setcoupon-20270104",
@@ -96,29 +96,6 @@
       "url": "https://storeguide.proguide.co.jp/data/14425/"
     },
     {
-      "id": "curel-base-milk-500-20261229",
-      "title": "キュレル カラーベースミルク 現品3色セット",
-      "genre": "daily",
-      "benefit": "潤浸保湿 カラーベースミルク30ml×3色セットを500名様に抽選プレゼント",
-      "discountPct": 100,
-      "discountText": "無料（現品抽選）",
-      "impact": 3,
-      "impactText": "かなり",
-      "form": "抽選",
-      "deadline": "2026-12-29",
-      "deadlineNote": "12/29(火) 23:59まで",
-      "effort": "応募あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "@cosmeプロデュースメンバーでログイン",
-        "アンケートに回答して応募する"
-      ],
-      "note": "抽選500名。当選者のみ発送。",
-      "url": "https://sample.cosmeview.com/25406/"
-    },
-    {
       "id": "weltec-concool-4500-20261231",
       "title": "ウエルテック コンクールF ミニサンプル4本セット",
       "genre": "daily",
@@ -186,6 +163,29 @@
       ],
       "note": "タバコ購入分・クレジットカード・PayPay商品券は対象外。上限10万pt。",
       "url": "https://www.itmedia.co.jp/mobile/articles/2612/21/news072.html"
+    },
+    {
+      "id": "rakutenpay-5to0-zengaku-20270105",
+      "title": "楽天ペイ 5と0のつく日 全額還元（抽選）",
+      "genre": "point",
+      "benefit": "対象日に楽天ペイで100円以上支払うと、抽選で当日の利用額が楽天ポイントで全額還元される（1日あたり付与上限1万pt）",
+      "discountPct": null,
+      "discountText": "抽選で全額還元",
+      "impact": 2,
+      "impactText": "まあまあ",
+      "form": "抽選",
+      "deadline": "2027-01-05",
+      "deadlineNote": "〜1/5(火) 9:59",
+      "effort": "応募あり",
+      "area": "全国",
+      "national": true,
+      "addedAt": "2026-12-31",
+      "steps": [
+        "キャンペーンにエントリーする",
+        "対象日（5と0のつく日）に楽天ペイで100円以上支払う"
+      ],
+      "note": "エントリー必須。終了時刻・詳細条件は楽天ペイ公式で確認してください。",
+      "url": "https://k-tai.watch.impress.co.jp/docs/news/2162897.html"
     }
   ]
 }
