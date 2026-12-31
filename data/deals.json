@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "deals": [
     {
       "id": "gusto-newyear-setcoupon-20270104",
@@ -70,76 +70,6 @@
       ],
       "note": "対象商品・配信条件は公式ページで確認してください。",
       "url": "https://www.family.co.jp/campaign/spot/famipay-mustbuy_hot-drink_cp.html"
-    },
-    {
-      "id": "aupay-superchance-20261231",
-      "title": "au PAY 超チャンス！抽選で最大10万ポイント",
-      "genre": "point",
-      "benefit": "街＋ネットの合計1万円以上で抽選。10万円以上で10万pt（10名）／5万円以上で2.5万pt（200名）／2万円以上で4,000pt（250名）／1万円以上で1,000pt（1,000名）",
-      "discountPct": null,
-      "discountText": "最大10万pt",
-      "impact": 2,
-      "impactText": "まあまあ",
-      "form": "抽選",
-      "deadline": "2026-12-31",
-      "deadlineNote": "12/31(木)まで",
-      "effort": "応募あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-24",
-      "steps": [
-        "キャンペーンにエントリーする",
-        "期間中にau PAY（コード支払い）とネットの両方を使い合計1万円以上支払う",
-        "Pontaパス会員はアプリログインで当選確率10倍"
-      ],
-      "note": "ポイント付与は2027年2月末頃の予定。エントリー必須。",
-      "url": "https://storeguide.proguide.co.jp/data/14425/"
-    },
-    {
-      "id": "weltec-concool-4500-20261231",
-      "title": "ウエルテック コンクールF ミニサンプル4本セット",
-      "genre": "daily",
-      "benefit": "コンクールF ミニサンプル4本セットを4,500名様に抽選プレゼント",
-      "discountPct": 100,
-      "discountText": "無料（抽選）",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "抽選",
-      "deadline": "2026-12-31",
-      "deadlineNote": "12/31(木) 23:59まで",
-      "effort": "応募あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "公式キャンペーンの応募フォームを開く",
-        "必要事項を入力して応募する"
-      ],
-      "note": "4,500名当選で比較的当たりやすい企画です。",
-      "url": "https://kensho-nikki.com/blog/kensho-sample-other/"
-    },
-    {
-      "id": "kao-8x4men-all-20261231",
-      "title": "花王 8×4 MEN デオドラントパテ 無料サンプル",
-      "genre": "daily",
-      "benefit": "両脇1回分サンプルを応募者全員にプレゼント",
-      "discountPct": 100,
-      "discountText": "無料（全員）",
-      "impact": 1,
-      "impactText": "ちょっと",
-      "form": "全員プレゼント",
-      "deadline": "2026-12-31",
-      "deadlineNote": "12/31(木)まで",
-      "effort": "応募あり",
-      "area": "全国",
-      "national": true,
-      "addedAt": "2026-12-23",
-      "steps": [
-        "申込フォームでアンケートに回答",
-        "お届け先情報を入力して申し込む（約1か月で発送）"
-      ],
-      "note": "お一人様1回限り。家族（夫など）用に申し込むのも可。",
-      "url": "https://ichitokunavi.com/free-deals-202612/"
     },
     {
       "id": "seven-paypay-jumbo-20270103",
